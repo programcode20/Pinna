@@ -646,6 +646,7 @@ extension BudsController: CBPeripheralDelegate {
                 rememberIdentity(p.identifier)
                 state = .ready
                 note("Control ready")
+                send(BudsCommand(0x88, [0x01, 0x01, 0x22], "Manager info"))
                 if UIApplication.shared.applicationState == .background { central.stopScan() }
             case (Self.batteryService, Self.batteryLevel):
                 p.discoverDescriptors(for: c)
